@@ -15,7 +15,7 @@
         n.created_datetime,
         m.member_name       as sender_name,
         m.member_handle     as sender_handle,
-        f.file_path          as sender_profile_image,
+        f.file_name          as sender_profile_image,
         p.content            as post_content
     </sql>
 

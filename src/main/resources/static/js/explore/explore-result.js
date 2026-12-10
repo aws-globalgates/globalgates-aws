@@ -904,7 +904,7 @@ window.onload = () => {
                 '<div class="share-sheet__search"><input type="text" class="share-sheet__search-input" placeholder="검색" aria-label="검색"></div>' +
                 '<div class="share-sheet__list">' +
                 '<button type="button" class="share-sheet__user" data-share-user-id="tradehub-kr">' +
-                '<span class="share-sheet__user-avatar"><img src="https://pbs.twimg.com/profile_images/2029361845321207808/LltLeaLS_bigger.jpg" alt="TradeHub KR"></span>' +
+                '<span class="share-sheet__user-avatar"><img src="/images/profile/default_image.png" alt="TradeHub KR"></span>' +
                 '<span class="share-sheet__user-body"><span class="share-sheet__user-name">TradeHub KR</span><span class="share-sheet__user-handle">@TradeHub_KR</span></span>' +
                 '</button>' +
                 '</div>' +

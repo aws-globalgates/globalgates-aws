@@ -20,7 +20,7 @@
             #{title},
             #{content},
             #{location},
-            #{deadLine},
+            cast(nullif(#{deadLine}, '') as date),
             cast(#{status} as estimation_status)
         )
     </insert>

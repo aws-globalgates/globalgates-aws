@@ -46,7 +46,7 @@ public interface MainAPIControllerDocs {
             parameters = {@Parameter(name = "postDTO", description = "작성할 게시글 정보"),
                             @Parameter(name = "files", description = "첨부 파일들")}
     )
-    public void writePost(PostDTO postDTO, @RequestParam(value = "files", required = false) List<MultipartFile> files) throws IOException;
+    public void writePost(PostDTO postDTO, @RequestParam(value = "files", required = false) List<MultipartFile> files, @Parameter(hidden = true) @AuthenticationPrincipal CustomUserDetails userDetails) throws IOException;
 
     @Operation(
             summary = "게시글 수정",
@@ -71,7 +71,7 @@ public interface MainAPIControllerDocs {
                             @Parameter(name = "postDTO", description = "작성할 댓글 정보"),
                             @Parameter(name = "files", description = "첨부 파일들")}
     )
-    public void writeReply(@PathVariable Long postId, PostDTO postDTO, @RequestParam(value = "files", required = false) List<MultipartFile> files) throws IOException;
+    public void writeReply(@PathVariable Long postId, PostDTO postDTO, @RequestParam(value = "files", required = false) List<MultipartFile> files, @Parameter(hidden = true) @AuthenticationPrincipal CustomUserDetails userDetails) throws IOException;
 
     @Operation(
             summary = "댓글 목록 조회",

@@ -112,7 +112,11 @@ document.querySelectorAll('.join-modal-header-close-button, .icon-button--close'
 });
 
 // overlay-phone
-document.querySelector('#overlay-phone .btn-confirm').addEventListener('click', async () => {
+document.querySelector('#overlay-phone .btn-confirm').addEventListener('click', async (event) => {
+    // 전송 중 중복 클릭으로 문자가 여러 번 발송(과금)되거나 인증 상태가 초기화되는 문제를 막는다.
+    const button = event.currentTarget;
+    if (button.disabled) return;
+    button.disabled = true;
     try {
         // 서버가 내려준 인증번호를 받아 두고, code 모달에서 사용자가 입력한 값과 비교한다.
         certCode = await joinService.sendSms(identityInput.value.trim());
@@ -121,6 +125,8 @@ document.querySelector('#overlay-phone .btn-confirm').addEventListener('click', 
         show('modal-code');
     } catch (error) {
         alert(error.message || '인증번호 전송에 실패했습니다.');
+    } finally {
+        button.disabled = false;
     }
 });
 document.querySelector('#overlay-phone .btn-edit').addEventListener('click', () => {
@@ -130,7 +136,11 @@ document.querySelector('#overlay-phone .btn-edit').addEventListener('click', () 
 });
 
 // overlay-email
-document.querySelector('#overlay-email .btn-confirm').addEventListener('click', async () => {
+document.querySelector('#overlay-email .btn-confirm').addEventListener('click', async (event) => {
+    // 전송 중 중복 클릭 시 메일이 여러 번 발송되고, 늦게 온 응답이 인증 상태를 초기화하는 문제를 막는다.
+    const button = event.currentTarget;
+    if (button.disabled) return;
+    button.disabled = true;
     try {
         // 서버가 내려준 인증번호를 받아 두고, code 모달에서 사용자가 입력한 값과 비교한다.
         emailCertCode = await joinService.sendEmailCode(identityInput.value.trim());
@@ -139,6 +149,8 @@ document.querySelector('#overlay-email .btn-confirm').addEventListener('click', 
         show('modal-code');
     } catch (error) {
         alert(error.message || '인증번호 전송에 실패했습니다.');
+    } finally {
+        button.disabled = false;
     }
 });
 document.querySelector('#overlay-email .btn-edit').addEventListener('click', () => {

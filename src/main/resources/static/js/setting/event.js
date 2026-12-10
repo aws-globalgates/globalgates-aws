@@ -299,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
         displayName: settingMember.memberName || "이름 정보 없음",
         handle: settingMember.memberHandle || "@handle",
         avatarUrl:
-            "https://pbs.twimg.com/profile_images/1886326200253202432/j2j1wUY3_x96.jpg",
+            "/images/profile/default_image.png",
         phone: settingMember.memberPhone || "",
         email: settingMember.memberEmail || "",
         country: settingMember.memberCountry || "설정되지 않음",

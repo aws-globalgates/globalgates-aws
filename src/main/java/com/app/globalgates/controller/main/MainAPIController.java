@@ -90,7 +90,10 @@ public class MainAPIController implements MainAPIControllerDocs {
     @PostMapping("/posts/write")
     @LogStatus
     public void writePost(PostDTO postDTO,
-                          @RequestParam(value = "files", required = false) List<MultipartFile> files) throws IOException {
+                          @RequestParam(value = "files", required = false) List<MultipartFile> files,
+                          @AuthenticationPrincipal CustomUserDetails userDetails) throws IOException {
+        // 작성자는 요청 값이 아니라 로그인 사용자로만 정한다 (다른 회원 명의 작성 방지)
+        postDTO.setMemberId(userDetails.getId());
         log.info("게시글 작성됐나요?");
         postService.writePost(postDTO, files);
         log.info("ㅇㅇ됨. 작성자(내아디)(memberId)는: {}, 내용은(content): {}", postDTO.getMemberId(), postDTO.getPostContent());
@@ -159,7 +162,10 @@ public class MainAPIController implements MainAPIControllerDocs {
     @LogStatus
     public void writeReply(@PathVariable Long postId,
                            PostDTO postDTO,
-                           @RequestParam(value = "files", required = false) List<MultipartFile> files) throws IOException {
+                           @RequestParam(value = "files", required = false) List<MultipartFile> files,
+                           @AuthenticationPrincipal CustomUserDetails userDetails) throws IOException {
+        // 작성자는 요청 값이 아니라 로그인 사용자로만 정한다 (다른 회원 명의 작성 방지)
+        postDTO.setMemberId(userDetails.getId());
         log.info("댓글 작성 — postId: {}, memberId: {}, content: {}", postId, postDTO.getMemberId(), postDTO.getPostContent());
         postDTO.setReplyPostId(postId);
         postService.writeReply(postDTO);

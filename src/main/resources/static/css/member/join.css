@@ -466,7 +466,15 @@ body {
     .join-panel { margin-left: -10vw; }
     .join-title,
     .join-subtitle { padding-left: 4vw; }
+    /* 이미지가 화면 높이에 맞춰 커지면서 패널(타이틀)을 덮던 문제:
+       히어로 영역을 패널 시작점(3열 끝 - 10vw)까지로 제한하고 그 안에서만 cover 로 채운다. */
+    .join-hero { grid-column: 1 / 4; margin-right: 10vw; overflow: hidden; }
+    .join-hero img.join-logo { width: 100%; height: 100%; object-fit: cover; }
 }
+
+/* 한글 제목이 '새로/운'처럼 단어 중간에서 끊기지 않게 한다 */
+.join-title,
+.join-hero-title { word-break: keep-all; }
 
 /* ===== 모바일 진입 스플래시 — 비디오 풀스크린 + 시작하기 버튼 (≤600px 전용) ===== */
 

@@ -89,7 +89,8 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                     }
                 }
             }else{
-                log.error("No token found");
+                // 비로그인 요청은 정상 흐름이므로 에러가 아닌 디버그 로그로 남긴다
+                log.debug("No token found");
             }
         }
 

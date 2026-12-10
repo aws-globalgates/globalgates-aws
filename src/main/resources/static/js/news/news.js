@@ -108,7 +108,7 @@ window.onload = () => {
 
         const modal = document.createElement("div");
         modal.className = "share-sheet";
-        modal.innerHTML = '<div class="share-sheet__backdrop" data-share-close="true"></div><div class="share-sheet__card" role="dialog" aria-modal="true" aria-labelledby="share-chat-title"><div class="share-sheet__header"><button type="button" class="share-sheet__icon-btn" data-share-close="true" aria-label="돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M7.414 13l5.043 5.04-1.414 1.42L3.586 12l7.457-7.46 1.414 1.42L7.414 11H21v2H7.414z"></path></g></svg></button><h2 id="share-chat-title" class="share-sheet__title">공유하기</h2><span class="share-sheet__header-spacer"></span></div><div class="share-sheet__search"><input type="text" class="share-sheet__search-input" placeholder="검색" aria-label="검색"></div><div class="share-sheet__list"><button type="button" class="share-sheet__user" data-share-user-id="tradehub-kr"><span class="share-sheet__user-avatar"><img src="https://pbs.twimg.com/profile_images/2029361845321207808/LltLeaLS_bigger.jpg" alt="TradeHub KR"></span><span class="share-sheet__user-body"><span class="share-sheet__user-name">TradeHub KR</span><span class="share-sheet__user-handle">@TradeHub_KR</span></span></button></div></div>';
+        modal.innerHTML = '<div class="share-sheet__backdrop" data-share-close="true"></div><div class="share-sheet__card" role="dialog" aria-modal="true" aria-labelledby="share-chat-title"><div class="share-sheet__header"><button type="button" class="share-sheet__icon-btn" data-share-close="true" aria-label="돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><g><path d="M7.414 13l5.043 5.04-1.414 1.42L3.586 12l7.457-7.46 1.414 1.42L7.414 11H21v2H7.414z"></path></g></svg></button><h2 id="share-chat-title" class="share-sheet__title">공유하기</h2><span class="share-sheet__header-spacer"></span></div><div class="share-sheet__search"><input type="text" class="share-sheet__search-input" placeholder="검색" aria-label="검색"></div><div class="share-sheet__list"><button type="button" class="share-sheet__user" data-share-user-id="tradehub-kr"><span class="share-sheet__user-avatar"><img src="/images/profile/default_image.png" alt="TradeHub KR"></span><span class="share-sheet__user-body"><span class="share-sheet__user-name">TradeHub KR</span><span class="share-sheet__user-handle">@TradeHub_KR</span></span></button></div></div>';
         modal.addEventListener("click", (e) => {
             if (
                 e.target.closest("[data-share-close='true']") ||
@@ -663,7 +663,7 @@ window.onload = () => {
                 '<div class="share-sheet__search"><input type="text" class="share-sheet__search-input" placeholder="검색" aria-label="검색"></div>' +
                 '<div class="share-sheet__list">' +
                 '<button type="button" class="share-sheet__user" data-share-user-id="tradehub-kr">' +
-                '<span class="share-sheet__user-avatar"><img src="https://pbs.twimg.com/profile_images/2029361845321207808/LltLeaLS_bigger.jpg" alt="TradeHub KR"></span>' +
+                '<span class="share-sheet__user-avatar"><img src="/images/profile/default_image.png" alt="TradeHub KR"></span>' +
                 '<span class="share-sheet__user-body"><span class="share-sheet__user-name">TradeHub KR</span><span class="share-sheet__user-handle">@TradeHub_KR</span></span>' +
                 '</button>' +
                 '</div>' +
