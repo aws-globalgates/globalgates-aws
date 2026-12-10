@@ -5,6 +5,12 @@ on:
     branches:
       - main
 
+# 같은 서버에서 배포가 겹치면 Gradle 빌드 캐시 잠금 충돌로 실패하고,
+# 기존 컨테이너만 지워진 채 사이트가 내려갈 수 있어 배포를 한 번에 하나씩만 실행한다.
+concurrency:
+  group: deploy-ec2
+  cancel-in-progress: false
+
 jobs:
   deploy:
     if: github.repository == 'aws-globalgates/globalgates-aws'
