@@ -629,7 +629,7 @@ public class MemberService {
                 .map(memberDTO -> {
                     MemberProfileFileDTO profile = memberProfileFileDAO.findByMemberId(memberDTO.getId());
                     if(profile != null) {
-                        memberDTO.setFilePath(profile.getFilePath());
+                        memberDTO.setFilePath(profile.getFileName()); // 프로필은 file_name 에 전체 S3 키가 저장됨
                     }
                     return memberDTO;
                 }).collect(Collectors.toList());
