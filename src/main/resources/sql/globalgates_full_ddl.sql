@@ -842,7 +842,7 @@ SELECT m.id,
        m.member_bio,
        m.member_status,
        m.member_role,
-       tf.file_path,
+       tf.file_name AS file_path,  -- 프로필은 file_name 에 전체 S3 키가 저장됨
        (SELECT c.category_name
         FROM tbl_member_category_rel mcr
         JOIN tbl_category c ON c.id = mcr.category_id
@@ -856,7 +856,7 @@ SELECT m.id,
         ORDER BY (SELECT count(*) FROM tbl_follow f3 WHERE f3.following_id = m2.id) DESC
         LIMIT 1) AS expert_handle
 FROM tbl_member m
-LEFT JOIN tbl_member_profile_file mpf ON mpf.member_id = m.id
+LEFT JOIN tbl_member_profile_file mpf ON mpf.member_id = m.id AND mpf.profile_image_type = 'profile'
 LEFT JOIN tbl_file tf ON tf.id = mpf.id;
 
 -- ==========================================================

@@ -7116,3 +7116,7 @@ input::-webkit-search-cancel-button, input::-webkit-search-decoration, input::-w
         padding-left: 14px;
     }
 }
+
+/* 광고 이미지 선택 전 빈 미리보기 이미지가 깨진 아이콘으로 보이지 않게 숨긴다 */
+.AdCreativePreviewMediaImage:not([src]),
+.AdCreativePreviewMediaImage[src=""] { display: none; }
