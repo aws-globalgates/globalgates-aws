@@ -4119,6 +4119,18 @@ h3.postNewsTitle {
     line-height: 20px;
 }
 
+/* 배경이 있는 요소는 52px 들여쓰기를 padding 대신 margin으로 (배경이 왼쪽으로 삐져나오지 않게) */
+.postCard .postBody:not(.postCard--news) > .postLocation {
+    padding: 2px 10px;
+    margin-left: 52px;
+}
+.postCard .postBody:not(.postCard--news) > .Post-Media-Grid,
+.postCard .postBody:not(.postCard--news) > .post-detail-media-grid {
+    padding-left: 0;
+    margin-left: 52px;
+    width: auto;
+}
+
 .postLocation__icon {
     flex-shrink: 0;
     fill: #1d9bf0;
@@ -5549,4 +5561,10 @@ button.AdCreativePreviewSourceButton.AdCreativePreviewSource {
     color: rgb(83, 100, 113);
     font-size: 14px;
     line-height: 1.4;
+}
+/* 공통 사이드바(sidebar-widgets.js)가 링크로 렌더링하는 추천/뉴스 항목 */
+a.suggestionItem,
+a.newsFeedItem {
+    text-decoration: none;
+    color: inherit;
 }

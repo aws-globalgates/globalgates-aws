@@ -714,7 +714,11 @@ window.onload = () => {
         if (emojiBtn) {
             emojiBtn.addEventListener("click", (e) => {
                 e.stopPropagation();
-                if (chatMenu.classList.contains("on")) closeMenu();
+                if (chatMenu.classList.contains("on")) {
+                    closeMenu();
+                    // closeMenu가 버튼 그룹을 숨기면 좌표가 0이 되어 피커가 좌상단으로 튀므로 다시 보이게 한다
+                    emojiBtn.closest(".Message-Buttons")?.classList.remove("off");
+                }
                 if (activeEmoteBtn === emojiBtn && !emojiPicker.classList.contains("off")) {
                     closeEmojiPicker();
                     return;
@@ -1942,7 +1946,11 @@ window.onload = () => {
         if (emojiBtn) {
             emojiBtn.addEventListener("click", (e) => {
                 e.stopPropagation();
-                if (chatMenu.classList.contains("on")) closeMenu();
+                if (chatMenu.classList.contains("on")) {
+                    closeMenu();
+                    // closeMenu가 버튼 그룹을 숨기면 좌표가 0이 되어 피커가 좌상단으로 튀므로 다시 보이게 한다
+                    emojiBtn.closest(".Message-Buttons")?.classList.remove("off");
+                }
                 if (activeEmoteBtn === emojiBtn && !emojiPicker.classList.contains("off")) {
                     closeEmojiPicker();
                     return;

@@ -312,7 +312,13 @@
     flex-wrap: wrap;
     gap: 4px;
     list-style: none;
-    margin-bottom: 4px;
+    margin: 0 0 4px;
+    padding: 0;
+}
+
+.notif-message,
+.notif-description {
+    margin: 0;
 }
 
 .notif-avatar-item {
