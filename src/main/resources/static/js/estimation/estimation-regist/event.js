@@ -742,7 +742,8 @@ window.addEventListener("load", function () {
                 linkedProfileAvatar.alt = button.dataset.shareUserName || "";
             }
             if (linkedProfileEmail) {
-                linkedProfileEmail.textContent = state.selectedReceiverEmail || "unknown";
+                // 상대 이메일 노출을 피하고 이름(없으면 이메일)으로 표시한다.
+                linkedProfileEmail.textContent = button.dataset.shareUserName || state.selectedReceiverEmail || "unknown";
             }
             syncSubmitState();
             panel.close();

@@ -69,7 +69,7 @@ const estimationLayout = (() => {
         const displayName = owner.memberNickname ?? owner.memberName ?? "회원";
         const avatar = owner.memberProfileFileName ?? "/images/profile/default_image.png";
         const email = owner.memberEmail ?? "";
-        const handle = owner.memberHandle ? `@${owner.memberHandle}` : email;
+        const handle = owner.memberHandle ? (owner.memberHandle.startsWith("@") ? owner.memberHandle : `@${owner.memberHandle}`) : email;
 
         return `
             <button type="button"
@@ -104,7 +104,7 @@ const estimationLayout = (() => {
         const displayName = expert.memberNickname ?? expert.memberName ?? "전문가";
         const avatar = expert.memberProfileFileName ?? "/images/profile/default_image.png";
         const email = expert.memberEmail ?? "";
-        const handle = expert.memberHandle ? `@${expert.memberHandle}` : email;
+        const handle = expert.memberHandle ? (expert.memberHandle.startsWith("@") ? expert.memberHandle : `@${expert.memberHandle}`) : email;
 
         return `
             <button type="button"

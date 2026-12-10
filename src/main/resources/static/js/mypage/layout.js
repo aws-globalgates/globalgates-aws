@@ -406,7 +406,7 @@ const mypageLayout = (() => {
             || partnerName
             || partnerEmail
             || (isExpert ? "요청자 정보 없음" : "공개 요청");
-        const partnerHandleText = partnerHandle ? `@${partnerHandle}` : "";
+        const partnerHandleText = partnerHandle ? (partnerHandle.startsWith("@") ? partnerHandle : `@${partnerHandle}`) : "";
 
         const createdAt = estimation.createdDateTime || "";
 

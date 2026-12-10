@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // API 응답 1건 → 위젯이 쓰는 회의 모델로 변환
     // 수신자 표시명: handle 우선(@형식), 없으면 nickname, 그것도 없으면 fallback
     function deriveHandle(s) {
-        if (s.receiverHandle) return '@' + s.receiverHandle;
+        if (s.receiverHandle) return s.receiverHandle.startsWith('@') ? s.receiverHandle : '@' + s.receiverHandle;
         if (s.receiverNickname) return s.receiverNickname;
         return '@user-' + s.receiverId;
     }

@@ -3,6 +3,7 @@
 <mapper namespace="com.app.globalgates.mapper.MemberMapper">
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
         insert into tbl_member (member_name
+                               ,member_nickname
                                ,member_email
                                ,member_password
                                ,member_handle
@@ -11,7 +12,8 @@
                                ,member_language
                                ,push_enabled
                                ,birth_date)
-        values (#{memberName}, #{memberEmail}, #{memberPassword},#{memberHandle},#{memberPhone},#{memberRegion},#{memberLanguage},#{pushEnabled},#{birthDate})
+        <!-- 피드는 닉네임을 표시 이름으로 쓰므로, 가입 시 이름을 기본 닉네임으로 저장한다 -->
+        values (#{memberName}, #{memberName}, #{memberEmail}, #{memberPassword},#{memberHandle},#{memberPhone},#{memberRegion},#{memberLanguage},#{pushEnabled},#{birthDate})
     </insert>
 
     <select id="selectMemberForLogin">

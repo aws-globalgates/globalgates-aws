@@ -83,7 +83,7 @@
                                 />
                                 <span class="composerProfileLinkEmail"
                                       th:text="${loginMember != null and loginMember.memberHandle != null
-                                                 ? '@' + loginMember.memberHandle
+                                                 ? (loginMember.memberHandle.startsWith('@') ? loginMember.memberHandle : '@' + loginMember.memberHandle)
                                                  : ''}"
                                 >@handle</span>
                             </div>
