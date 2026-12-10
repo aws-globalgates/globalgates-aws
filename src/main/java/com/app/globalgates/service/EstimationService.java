@@ -18,6 +18,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -32,6 +34,7 @@ public class EstimationService {
     private final MemberDAO memberDAO;
     private final PostProductService postProductService;
     private final NotificationService notificationService;
+    private final S3Service s3Service;
 
     @LogStatus
     public void write(EstimationDTO estimationDTO) {
@@ -92,9 +95,10 @@ public class EstimationService {
             estimations.remove(estimations.size() - 1);
         }
 
-        estimations.forEach(estimationDTO ->
-                estimationDTO.setTags(estimationTagDAO.findAllByEstimationId(estimationDTO.getId()))
-        );
+        estimations.forEach(estimationDTO -> {
+                estimationDTO.setTags(estimationTagDAO.findAllByEstimationId(estimationDTO.getId()));
+                presignProfiles(estimationDTO);
+        });
 
         EstimationWithPagingDTO estimationWithPagingDTO = new EstimationWithPagingDTO();
         estimationWithPagingDTO.setEstimations(estimations);
@@ -114,9 +118,10 @@ public class EstimationService {
             estimations.remove(estimations.size() - 1);
         }
 
-        estimations.forEach(estimationDTO ->
-                estimationDTO.setTags(estimationTagDAO.findAllByEstimationId(estimationDTO.getId()))
-        );
+        estimations.forEach(estimationDTO -> {
+                estimationDTO.setTags(estimationTagDAO.findAllByEstimationId(estimationDTO.getId()));
+                presignProfiles(estimationDTO);
+        });
 
         EstimationWithPagingDTO estimationWithPagingDTO = new EstimationWithPagingDTO();
         estimationWithPagingDTO.setEstimations(estimations);
@@ -128,9 +133,10 @@ public class EstimationService {
     @LogStatusWithReturn
     public Optional<EstimationDTO> getDetail(Long id) {
         Optional<EstimationDTO> estimation = estimationDAO.findById(id);
-        estimation.ifPresent(estimationDTO ->
-                estimationDTO.setTags(estimationTagDAO.findAllByEstimationId(estimationDTO.getId()))
-        );
+        estimation.ifPresent(estimationDTO -> {
+                estimationDTO.setTags(estimationTagDAO.findAllByEstimationId(estimationDTO.getId()));
+                presignProfiles(estimationDTO);
+        });
         return estimation;
     }
 
@@ -211,5 +217,21 @@ public class EstimationService {
                 .values()
                 .stream()
                 .collect(Collectors.toList());
+    }
+
+    // 요청자/수신자 프로필 파일명을 presigned URL로 바꾼다 (없으면 null 유지 → 화면에서 기본 이미지)
+    private void presignProfiles(EstimationDTO dto) {
+        dto.setRequesterProfileFileName(toPresignedUrl(dto.getRequesterProfileFileName()));
+        dto.setReceiverProfileFileName(toPresignedUrl(dto.getReceiverProfileFileName()));
+    }
+
+    private String toPresignedUrl(String fileName) {
+        if (fileName == null || fileName.isBlank()) return null;
+        try {
+            return s3Service.getPresignedUrl(fileName, Duration.ofMinutes(10));
+        } catch (IOException e) {
+            log.warn("프로필 presigned URL 생성 실패: {}", fileName);
+            return null;
+        }
     }
 }

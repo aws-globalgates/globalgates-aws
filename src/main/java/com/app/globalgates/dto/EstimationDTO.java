@@ -37,6 +37,8 @@ public class EstimationDTO {
     private String receiverName;
     private String receiverNickname;
     private String receiverHandle;
+    private String requesterProfileFileName;
+    private String receiverProfileFileName;
 
     // 견적이 가리키는 상품 정보 (LEFT JOIN — productId가 null이거나 상품이 inactive면 null).
     // productPrice/Stock은 Integer wrapper — LEFT JOIN의 null을 그대로 보존한다.

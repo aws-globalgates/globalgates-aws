@@ -79,7 +79,7 @@ const estimationListLayout = (() => {
                     <header class="postHeader">
                         <div class="postIdentity">
                             <div class="postAvatar postAvatar--image">
-                                <img src="/images/main/ad.png" alt="" class="postAvatarImage"/>
+                                <img src="${escapeHtml(estimation.receiverProfileFileName || "/images/profile/default_image.png")}" alt="" class="postAvatarImage" onerror="this.src='/images/profile/default_image.png'"/>
                             </div>
                             <strong class="postName">${escapeHtml(receiverEmail)}</strong>
                             <span class="postHandle">견적 요청</span>
@@ -91,7 +91,7 @@ const estimationListLayout = (() => {
                     </header>
                     <div class="estimation-preview-card__link">
                         <div class="estimation-preview-card__person">
-                            <img src="/images/main/ad.png" alt="" class="estimation-preview-card__avatar"/>
+                            <img src="${escapeHtml(estimation.requesterProfileFileName || "/images/profile/default_image.png")}" alt="" class="estimation-preview-card__avatar" onerror="this.src='/images/profile/default_image.png'"/>
                             <span class="estimation-preview-card__email">${escapeHtml(requesterEmail)}</span>
                         </div>
                         <span class="estimation-preview-card__icon" aria-hidden="true">
@@ -101,7 +101,7 @@ const estimationListLayout = (() => {
                             </svg>
                         </span>
                         <div class="estimation-preview-card__person">
-                            <img src="/images/main/lown1.jpg" alt="" class="estimation-preview-card__avatar"/>
+                            <img src="${escapeHtml(estimation.receiverProfileFileName || "/images/profile/default_image.png")}" alt="" class="estimation-preview-card__avatar" onerror="this.src='/images/profile/default_image.png'"/>
                             <span class="estimation-preview-card__email">${escapeHtml(receiverEmail)}</span>
                         </div>
                     </div>
@@ -136,7 +136,7 @@ const estimationListLayout = (() => {
                 </div>
                 <div class="estimation-detail-panel__link">
                     <div class="estimation-preview-card__person">
-                        <img src="/images/main/ad.png" alt="" class="estimation-preview-card__avatar"/>
+                        <img src="${escapeHtml(estimation.requesterProfileFileName || "/images/profile/default_image.png")}" alt="" class="estimation-preview-card__avatar" onerror="this.src='/images/profile/default_image.png'"/>
                         <span class="estimation-preview-card__email">${escapeHtml(estimation.requesterEmail || "-")}</span>
                     </div>
                     <span class="estimation-preview-card__icon" aria-hidden="true">
@@ -146,7 +146,7 @@ const estimationListLayout = (() => {
                         </svg>
                     </span>
                     <div class="estimation-preview-card__person">
-                        <img src="/images/main/lown1.jpg" alt="" class="estimation-preview-card__avatar"/>
+                        <img src="${escapeHtml(estimation.receiverProfileFileName || "/images/profile/default_image.png")}" alt="" class="estimation-preview-card__avatar" onerror="this.src='/images/profile/default_image.png'"/>
                         <span class="estimation-preview-card__email">${escapeHtml(estimation.receiverEmail || "-")}</span>
                     </div>
                 </div>
