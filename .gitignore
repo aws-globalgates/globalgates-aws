@@ -65,3 +65,6 @@ AGENTS.md
 docs/agents/
 .gstack/
 .docs/
+
+# oh-my-claudecode 로컬 상태 파일
+**/.omc/
