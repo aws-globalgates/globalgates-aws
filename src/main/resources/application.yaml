@@ -11,7 +11,7 @@ server:
 spring:
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://${EC2_HOST}:${PSQL_PORT}/${PSQL_DATABASE}?serverTimezone=Asia/Seoul
+    url: jdbc:postgresql://${DB_HOST:${EC2_HOST}}:${PSQL_PORT}/${PSQL_DATABASE}?serverTimezone=Asia/Seoul
     username: ${PSQL_USERNAME}
     password: ${PSQL_PASSWORD}
   sql:
@@ -27,10 +27,10 @@ spring:
       flush-mode: immediate
   data:
     redis:
-      host: ${EC2_HOST}
+      host: ${DB_HOST:${EC2_HOST}}
       port: ${REDIS_PORT}
   rabbitmq:
-    host: ${EC2_HOST}
+    host: ${DB_HOST:${EC2_HOST}}
     port: ${RABBITMQ_PORT}
     username: ${RABBITMQ_USERNAME}
     password: ${RABBITMQ_PASSWORD}
@@ -72,8 +72,9 @@ jwt:
   secret: ${JWT_SECRET}
 
 aws:
-  access-key: ${AWS_ACCESS_KEY}
-  secret-key: ${AWS_SECRET_KEY}
+  # 비워두면 EC2 인스턴스 역할(IAM Role) 자격 증명을 사용한다. 로컬 개발 시에만 키를 넣는다.
+  access-key: ${AWS_ACCESS_KEY:}
+  secret-key: ${AWS_SECRET_KEY:}
   s3:
     bucket-name: ${AWS_BUCKET_NAME}
   region: ${AWS_REGION}
