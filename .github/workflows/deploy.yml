@@ -121,11 +121,9 @@ jobs:
           echo "Docker disk usage before cleanup"
           df -h / /var/lib/docker || true
           docker system df || true
-          docker stop app || true
-          docker rm app || true
-          docker rmi app || true
+          # 빌드가 실패해도 서비스가 멈추지 않도록, 기존 app 컨테이너는 새 이미지 빌드가 성공한 뒤에 교체한다
           docker container prune -f || true
-          docker image prune -af || true
+          docker image prune -f || true
           docker builder prune -af || true
           echo "Docker disk usage after cleanup"
           df -h / /var/lib/docker || true
@@ -166,7 +164,11 @@ jobs:
             --build-arg FACEBOOK_CLIENT_SECRET="${{ secrets.FACEBOOK_CLIENT_SECRET }}" \
             --build-arg GOOGLE_MAPS_API_KEY="${{ secrets.GOOGLE_MAPS_API_KEY }}" \
             --build-arg KAKAO_MAPS_JS_KEY="${{ secrets.KAKAO_MAPS_JS_KEY }}" \
-          -t app .
+          -t app:new .
+          docker stop app || true
+          docker rm app || true
+          docker tag app:new app
+          docker rmi app:new || true
           docker run -d --restart unless-stopped -p 10000:10000 --name app \
             -e JWT_SECRET="${{ secrets.JWT_SECRET }}" \
             -e PSQL_PORT="${{ secrets.PSQL_PORT }}" \
