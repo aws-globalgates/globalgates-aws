@@ -7120,3 +7120,26 @@ input::-webkit-search-cancel-button, input::-webkit-search-decoration, input::-w
 /* 광고 이미지 선택 전 빈 미리보기 이미지가 깨진 아이콘으로 보이지 않게 숨긴다 */
 .AdCreativePreviewMediaImage:not([src]),
 .AdCreativePreviewMediaImage[src=""] { display: none; }
+
+/* 모바일 상단바: '도움말' 숨기고 계정명은 말줄임 — 프로필 메뉴가 화면 밖으로 밀리지 않게 */
+@media (max-width: 600px) {
+    .NavigationBar-itemGroup--alignEnd {
+        min-width: 0;
+        justify-content: flex-end;
+    }
+
+    .NavigationBar-itemGroup--alignEnd > .NavigationBar-item:first-child {
+        display: none;
+    }
+
+    .NavigationBar-itemGroup--alignEnd .NavigationBar-item,
+    .AccountTriggerButton {
+        min-width: 0;
+    }
+
+    .AccountTriggerButton .Button-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 96px;
+    }
+}

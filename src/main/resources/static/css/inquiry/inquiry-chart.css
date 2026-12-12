@@ -778,3 +778,20 @@ body {
         gap: 12px;
     }
 }
+
+/* 모바일: 차트 페이지가 화면 폭을 넘지 않도록 — flex/grid 자식의 기본 min-width:auto 해제 */
+@media (max-width: 600px) {
+    .Activity-Page {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .Expert-Chart-Double {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .Double-Chart-Area,
+    .Expert-Chart-Single {
+        min-width: 0;
+    }
+}
