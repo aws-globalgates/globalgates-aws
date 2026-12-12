@@ -625,3 +625,9 @@ button {
     }
 }
 
+
+/* 모바일: 탭이 좁은 화면을 넘으면 가로 스크롤 */
+@media (max-width: 600px) {
+    .friends-tabs { overflow-x: auto; scrollbar-width: none; }
+    .friends-tabs::-webkit-scrollbar { display: none; }
+}

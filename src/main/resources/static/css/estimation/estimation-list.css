@@ -828,3 +828,12 @@ body.modal-open {
     margin: 48px auto;
     text-align: center;
 }
+
+/* 모바일(320px 포함): 페이지가 화면 폭을 넘지 않게 min-width 해제, 상태 배지 줄바꿈 방지 */
+@media (max-width: 600px) {
+    .activity-page { min-width: 0; width: 100%; }
+    .activity-toolbar__left, .activity-toolbar__right, .activity-filter-dropdown,
+    .estimation-preview-card { min-width: 0; }
+    .estimation-preview-card__status-wrap { flex-shrink: 0; }
+    .estimation-preview-card__status { white-space: nowrap; }
+}
