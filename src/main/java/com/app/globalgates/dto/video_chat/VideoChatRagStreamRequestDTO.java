@@ -22,7 +22,9 @@ import java.util.List;
 @NoArgsConstructor
 public class VideoChatRagStreamRequestDTO {
 
+    // 유료 LLM 프롬프트로 그대로 들어가므로 길이 상한 (토큰 폭주 방지)
     @NotBlank
+    @Size(max = 2000)
     private String question;
 
     @NotNull

@@ -3,6 +3,7 @@ package com.app.globalgates.dto.video_chat;
 import com.fasterxml.jackson.annotation.JsonValue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -39,5 +40,6 @@ public class VideoChatRagHistoryTurnDTO {
     private Role role;
 
     @NotBlank
+    @Size(max = 8000)
     private String content;
 }

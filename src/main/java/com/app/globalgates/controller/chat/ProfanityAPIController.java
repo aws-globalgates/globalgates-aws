@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
+import java.time.Duration;
 import java.util.Map;
 
 @Controller
@@ -42,7 +43,8 @@ public class ProfanityAPIController {
     @ResponseBody
     public Mono<ProfanityCheckResponseDTO> profanityCheck(@RequestBody Map<String, String> body){
         String message = body.get("message");
-        log.info("message : {}", message);
+        // 채팅 원문은 로그에 남기지 않는다 (개인정보) — 길이만 debug 로
+        log.debug("profanity-check length={}", message == null ? 0 : message.length());
 
         if (webClient == null) {
             return Mono.just(allowFallback());
@@ -54,6 +56,8 @@ public class ProfanityAPIController {
                 .bodyValue(body)
                 .retrieve()
                 .bodyToMono(ProfanityCheckResponseDTO.class)
+                // 터널/AI 서버가 응답 없이 매달려도 채팅 전송이 묶이지 않게 상한 (Cloudflare 기본 대기 100초)
+                .timeout(Duration.ofSeconds(5))
                 .onErrorResume(e -> {
                     log.warn("profanity API 호출 실패 — fail-open: {}", e.toString());
                     return Mono.just(allowFallback());

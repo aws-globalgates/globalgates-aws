@@ -26,6 +26,7 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HexFormat;
@@ -102,7 +103,9 @@ public class VideoChatRagAPIController {
                                 ))
                 )
                 .bodyToFlux(new ParameterizedTypeReference<ServerSentEvent<String>>() {
-                });
+                })
+                // 이벤트 간 최대 대기 — 터널/AI 서버가 멈추면 SSE 연결이 무한정 열려 있지 않도록
+                .timeout(Duration.ofSeconds(60));
     }
 
     // history 를 FastAPI 가 그대로 받을 수 있는 [{role, content}, ...] 형태로 변환.
