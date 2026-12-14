@@ -486,7 +486,11 @@ window.onload = () => {
         if (n < 60) return `약 ${n.toFixed(1)}분`;
         const hours = Math.floor(n / 60);
         const remaining = Math.round(n % 60);
-        return `약 ${hours}시간 ${remaining}분`;
+        if (hours < 24) return `약 ${hours}시간 ${remaining}분`;
+        // 24시간 이상은 "660시간"보다 "27일 12시간"이 읽기 쉬워 일 단위로 보여 준다.
+        const days = Math.floor(hours / 24);
+        const restHours = hours % 24;
+        return restHours === 0 ? `약 ${days}일` : `약 ${days}일 ${restHours}시간`;
     }
 
     function formatDateTime(isoString) {
