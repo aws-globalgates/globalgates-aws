@@ -32,7 +32,8 @@ public class ChatMessageService {
 
         boolean hasMore = messages.size() > size;
         if (hasMore) {
-            messages = messages.subList(0, size);
+            // 매퍼는 최신 size+1건을 id 오름차순으로 준다. 한 건 더 읽은 것은 가장 오래된 맨 앞이므로 그것을 버린다.
+            messages = messages.subList(messages.size() - size, messages.size());
         }
         log.info("[채팅 조회 결과] {}건 반환, hasMore: {}", messages.size(), hasMore);
 
