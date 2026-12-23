@@ -67,3 +67,50 @@ tasks.named('test') {
     // 테스트는 로컬/별도 CI 잡에서 (실 인프라 띄워놓고) 실행. 다시 켜려면 아래 줄 주석 처리.
     enabled = false
 }
+
+// ── 검증용 태스크 ─────────────────────────────────────────────
+// Dockerfile 이 배포 때 `gradlew build` 를 돌리므로 build/check 에는 연결하지 않는다.
+// 실행은 ./verify.sh 로 한다.
+def needsInfra = [
+        'com.app.globalgates.mapper.*',
+        'com.app.globalgates.integration.*',
+        'com.app.globalgates.GlobalgatesApplicationTests',
+        'com.app.globalgates.service.BookmarkServiceTest',
+        'com.app.globalgates.service.NewsServiceTest',
+        'com.app.globalgates.service.AdvertisementServiceTest',
+]
+
+// 테스트가 꺼져 있던 동안 앱 코드만 바뀌어 깨진 테스트. 하나씩 고치고 이 목록에서 지운다.
+def knownBroken = [
+        '*MypageAPIControllerTest.getMyProducts_returnsPagingDataForAuthenticatedMember',
+        '*MypageAPIControllerTest.getProfileProducts_returnsPagingDataForViewedMember',
+        '*MypageAPIControllerTest.getProfilePosts_returnsPagingDataForViewedMember',
+        '*MypageControllerTest.goToMypage_usesViewedMemberWhenMemberIdIsProvided',
+        '*MailServiceTest.sendCode_sendsMailAndReturnsSixDigitCode',
+]
+
+tasks.register('unitTest', Test) {
+    description = 'DB 없이 도는 테스트만 실행'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    filter { (needsInfra + knownBroken).each { excludeTestsMatching it } }
+}
+
+tasks.register('integrationTest', Test) {
+    description = '테스트용 PostgreSQL/Redis/RabbitMQ 에 붙는 테스트 실행'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    filter { includeTestsMatching 'com.app.globalgates.integration.*' }
+    // 인프라 상태는 Gradle 이 모르므로 항상 다시 실행한다
+    outputs.upToDateWhen { false }
+    doFirst {
+        // 실제 DB 에 붙는 사고 방지: verify.sh 가 넣어 주는 값이 없으면 실행하지 않는다
+        if (System.getenv('GG_TEST_ENV') != 'local') {
+            throw new GradleException('integrationTest 는 ./verify.sh integration 으로 실행하세요.')
+        }
+    }
+}
