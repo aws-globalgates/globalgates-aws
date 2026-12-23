@@ -1419,11 +1419,12 @@ window.onload = () => {
         try {
             const result = await ChatService.getMessages(currentRoomId);
             const messages = result.messages || [];
-            hasMoreMessages = result.hasMore || false;
-            oldestMessageCursor = messages.length > 0 ? messages[0].id : null;
 
             if (!chatMessageList) return;
             clearStageOneMessages();
+            // clearStageOneMessages() 가 페이징 상태를 초기화하므로 반드시 그 뒤에 넣는다
+            hasMoreMessages = result.hasMore || false;
+            oldestMessageCursor = messages.length > 0 ? messages[0].id : null;
             renderLoadMoreButton();
             messages.forEach((message) => appendStageOneMessage(message, { refreshRoomList: false, scroll: false }));
 

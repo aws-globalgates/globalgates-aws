@@ -588,9 +588,13 @@
         max-height: 50vh;
     }
 
-    /* 더보기 시트가 열려 있을 때, 채팅 화면(마지막 메시지·입력창을 가림)에서는 AI 위젯을 숨긴다 */
-    body.mob-more-open .vai-container,
-    body:has(.Chat-Layout) .vai-container {
+    /* 더보기 시트가 열려 있을 때는 AI 위젯을 숨긴다 */
+    body.mob-more-open .vai-container {
         display: none;
     }
+}
+
+/* 채팅 화면에서는 폭과 관계없이 AI 위젯을 숨긴다 (전송 버튼·마지막 메시지를 가림) */
+body:has(.Chat-Layout) .vai-container {
+    display: none;
 }
