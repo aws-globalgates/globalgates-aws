@@ -1,0 +1,38 @@
+# 테스트 전용 인프라. 포트를 옮겨 로컬 DB와 겹치지 않고, tmpfs 라서 내리면 데이터가 사라진다.
+name: globalgates-e2e
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: globalgates_e2e
+      POSTGRES_USER: e2e
+      POSTGRES_PASSWORD: e2e
+    ports: ["127.0.0.1:25432:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    volumes:
+      - ../src/main/resources/sql/globalgates_full_ddl.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./db/schema-patch.sql:/docker-entrypoint-initdb.d/02_schema_patch.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/03_seed.sql:ro
+    healthcheck:
+      # 초기화 중 임시 서버는 TCP 를 열지 않으므로 -h 로 확인해야 시드까지 끝난 상태를 기다린다
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U e2e -d globalgates_e2e"]
+      interval: 2s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:26379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+  rabbitmq:
+    # 4.4 에서는 AnonymousQueue 가 쓰는 queue_master_locator 가 막혀 앱이 뜨지 않는다
+    image: rabbitmq:3.13-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: e2e
+      RABBITMQ_DEFAULT_PASS: e2e
+    ports: ["127.0.0.1:25673:5672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      retries: 30
